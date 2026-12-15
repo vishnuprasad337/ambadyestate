@@ -114,5 +114,13 @@ path(
 ),
 path("gallery/", views.gallery, name="gallery"),
 path('destinations/', views.nearby_destinations_page, name='nearby_destinations_page'),
+path("restaurant/", views.restaurant_list, name="restaurant_list"),
+path("restaurant/category/add/", views.menu_category_add, name="menu_category_add"),
+path("restaurant/category/<slug:slug>/update/", views.menu_category_update, name="menu_category_update"),
+path("restaurant/category/<slug:slug>/delete/", views.menu_category_delete, name="menu_category_delete"),
+path("restaurant/item/add/", views.food_item_add, name="food_item_add"),
+path("restaurant/item/<slug:slug>/update/", views.food_item_update, name="food_item_update"),
+path("restaurant/item/<slug:slug>/delete/", views.food_item_delete, name="food_item_delete"),
+path("menu/", views.restaurant_page, name="restaurant_page"),
 ]
 

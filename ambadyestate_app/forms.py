@@ -249,3 +249,31 @@ class ReplyForm(forms.Form):
         label="Reply",
         widget=forms.Textarea(attrs={"rows": 6, "class": "form-control", "placeholder": "Type your reply..."}),
     )
+
+
+from django import forms
+from .models import MenuCategory, FoodItem
+
+
+class MenuCategoryForm(forms.ModelForm):
+    class Meta:
+        model = MenuCategory
+        fields = ["name", "status"]
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+            "status": forms.Select(attrs={"class": "form-select"}),
+        }
+
+
+class FoodItemForm(forms.ModelForm):
+    class Meta:
+        model = FoodItem
+        fields = ["category", "name", "description", "price", "image", "status"]
+        widgets = {
+            "category": forms.Select(attrs={"class": "form-select"}),
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+            "description": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+            "price": forms.NumberInput(attrs={"class": "form-control", "step": "0.01", "min": "0"}),
+            "image": forms.ClearableFileInput(attrs={"class": "form-control"}),
+            "status": forms.Select(attrs={"class": "form-select"}),
+        }

@@ -479,3 +479,75 @@ class Contact(models.Model):
     @property
     def full_name(self):
         return f"{self.first_name} {self.last_name}"
+
+
+
+# --------- Restaurant ---------
+class MenuCategory(models.Model):
+    STATUS_CHOICES = [("active", "Active"), ("inactive", "Inactive")]
+
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=120, unique=True, blank=True)
+    display_order = models.PositiveIntegerField(default=0, help_text="Lower shows first")
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="active")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["display_order", "name"]
+        verbose_name = "Menu Category"
+        verbose_name_plural = "Menu Categories"
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if self.name:
+            self.name = strip_tags(self.name).strip()
+        if not self.slug:
+            base_slug = slugify(self.name or "category")
+            slug, counter = base_slug, 1
+            while MenuCategory.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+
+class FoodItem(OptimizedImageModel):
+    STATUS_CHOICES = [("active", "Active"), ("inactive", "Inactive")]
+
+    category = models.ForeignKey(
+        MenuCategory, on_delete=models.CASCADE, related_name="items"
+    )
+    name = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True, blank=True)
+    description = models.TextField(blank=True)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    image = models.ImageField(upload_to="restaurant/", blank=True, null=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="active")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    image_fields = ["image"]
+
+    class Meta:
+        ordering = ["category__display_order", "name"]
+        verbose_name = "Food Item"
+        verbose_name_plural = "Food Items"
+
+    def __str__(self):
+        return f"{self.name} ({self.category.name})"
+
+    def save(self, *args, **kwargs):
+        if self.name:
+            self.name = strip_tags(self.name).strip()
+        if self.description:
+            self.description = strip_tags(self.description).strip()
+        if not self.slug:
+            base_slug = slugify(self.name or "food")
+            slug, counter = base_slug, 1
+            while FoodItem.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)

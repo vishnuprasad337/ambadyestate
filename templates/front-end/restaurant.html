@@ -1,0 +1,1094 @@
+{% extends "front-end/base.html" %}
+{% load static %}
+
+{% block title %}Restaurant Menu | Ambady Estate Munnar{% endblock %}
+{% block meta_description %}Pure vegetarian, organic farm-to-table menu at Ambady Estate, Munnar. Breakfast, lunch, evening snacks and dinner made with estate-grown ingredients.{% endblock %}
+{% block og_title %}Restaurant Menu | Ambady Estate Munnar{% endblock %}
+{% block og_description %}Pure vegetarian, organic farm-to-table dining at Ambady Estate, Munnar.{% endblock %}
+
+{% block extra_head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== HERO (same as About page) ===== */
+  .about-hero-section {
+    position: relative; width: calc(100% - 40px); margin: 20px auto 0;
+    min-height: 85vh; display: flex; align-items: center;
+    overflow: hidden; border-radius: 32px;
+  }
+  .about-hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center; border-radius: 32px;
+  }
+  .about-hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(ellipse at center,
+              rgba(10, 18, 10, 0.38) 0%,
+              rgba(10, 18, 10, 0.12) 75%);
+  border-radius: 32px;
+}
+.about-hero-title { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+.about-hero-sub   { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+.about-hero-breadcrumb { text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+  .about-hero-content {
+    position: relative; z-index: 2; text-align: center; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px;
+  }
+  .about-hero-breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,.75); font-size: .9rem; font-weight: 600; letter-spacing: .3px;
+  }
+  .about-hero-breadcrumb a { color: rgba(255,255,255,.75); text-decoration: none; transition: color .3s ease; }
+  .about-hero-breadcrumb a:hover { color: #fff; }
+  .about-hero-breadcrumb i { font-size: .7rem; }
+  .about-hero-breadcrumb span { color: var(--accent-color-2, #c8a86a); }
+  .about-hero-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 300; color: #fff;
+    letter-spacing: -1px; text-transform: uppercase; margin: 0;
+  }
+  .about-hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.85); max-width: 520px; line-height: 1.7; margin: 0; }
+  @media (max-width: 767px) {
+    .about-hero-section { min-height: 55vh; width: calc(100% - 20px); margin: 12px auto 0; border-radius: 22px; }
+    .about-hero-bg, .about-hero-overlay { border-radius: 22px; }
+    .about-hero-title { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+    .about-hero-sub { font-size: .92rem; max-width: 340px; line-height: 1.6; }
+  }
+  @media (max-width: 480px) {
+    .about-hero-section { min-height: 46vh; border-radius: 18px; }
+    .about-hero-bg, .about-hero-overlay { border-radius: 18px; }
+  }
+
+  /* ===== MENU SECTION ===== */
+  .menu-creative { padding: 90px 0; background-size: cover; overflow: hidden; }
+  .menu-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  .menu-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+  .menu-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--font-3, 'DM Sans', sans-serif);
+    font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent-color-2, #c8a86a); margin-bottom: 12px;
+  }
+  .menu-eyebrow::before, .menu-eyebrow::after {
+    content: ""; width: 30px; height: 1.5px; background: var(--accent-color-2, #c8a86a);
+  }
+  .menu-title {
+    font-family: var(--font-1, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 800; line-height: 1.2;
+    letter-spacing: -.5px; color: var(--text-color, #163017); margin: 0 0 12px;
+  }
+  .menu-lead {
+    font-family: var(--font-3, 'DM Sans', sans-serif);
+    font-size: 1.02rem; line-height: 1.7; color: var(--text-color-2, #4b5548); margin: 0;
+  }
+
+  /* Filter tabs */
+  .menu-nav {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    margin-bottom: 56px;
+  }
+  .menu-nav .menu-filter {
+    border-radius: 100px; cursor: pointer; text-transform: none; letter-spacing: .3px;
+    background: #fff !important; color: var(--accent-color, #2c5f1a) !important;
+    border: 1.5px solid var(--accent-color, #2c5f1a) !important;
+  }
+  .menu-nav .menu-filter:hover { background: var(--accent-color-3, #eef2e6) !important; }
+  .menu-nav .menu-filter.active {
+    background: var(--accent-color, #2c5f1a) !important; color: #fff !important;
+    box-shadow: 0 8px 20px rgba(44, 95, 26, .25);
+  }
+
+  .menu-section { margin-bottom: 64px; scroll-margin-top: calc(var(--navbar-h, 96px) + 20px); }
+  .menu-section.is-hidden { display: none; }
+  .menu-section-title {
+    font-family: var(--font-1, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
+    text-transform: uppercase; letter-spacing: -.5px;
+    color: var(--text-color, #163017); margin: 0 0 18px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .menu-section-title::after {
+    content: ""; flex: 1; height: 2px; border-radius: 2px;
+    background: var(--accent-color, #2c5f1a); opacity: .35;
+  }
+
+  /* ===== COLOUR TONES (shared by the cards and the modal) ===== */
+  .food-card[data-tone="0"], .food-modal-box[data-tone="0"] {
+    --c-bg:#e5ead9; --c-media:#d3dac3; --c-ink:#1f3022; --c-soft:rgba(31,48,34,.74);
+    --c-pill:rgba(31,48,34,.10); --c-price:#8a5f16; --c-dot:rgba(31,48,34,.4);
+    --c-btn-bg:#2c5f1a; --c-btn-ink:#fff; --c-line:rgba(31,48,34,.3);
+  }
+  .food-card[data-tone="1"], .food-modal-box[data-tone="1"] {
+    --c-bg:#c9d1b7; --c-media:#b7c1a2; --c-ink:#1f3022; --c-soft:rgba(31,48,34,.76);
+    --c-pill:rgba(31,48,34,.12); --c-price:#7a5412; --c-dot:rgba(31,48,34,.4);
+    --c-btn-bg:#2c5f1a; --c-btn-ink:#fff; --c-line:rgba(31,48,34,.3);
+  }
+  .food-card[data-tone="2"], .food-modal-box[data-tone="2"] {
+    --c-bg:#879773; --c-media:#76866a; --c-ink:#13210f; --c-soft:rgba(19,33,15,.8);
+    --c-pill:rgba(19,33,15,.14); --c-price:#3f2c06; --c-dot:rgba(19,33,15,.45);
+    --c-btn-bg:#1f3022; --c-btn-ink:#fff; --c-line:rgba(19,33,15,.35);
+  }
+  .food-card[data-tone="3"], .food-modal-box[data-tone="3"] {
+    --c-bg:#263c29; --c-media:#1d2f20; --c-ink:#fffdf5; --c-soft:rgba(255,253,245,.74);
+    --c-pill:rgba(255,255,255,.12); --c-price:#e3c27a; --c-dot:rgba(255,255,255,.5);
+    --c-btn-bg:#e3c27a; --c-btn-ink:#13210f; --c-line:rgba(255,255,255,.4);
+  }
+
+  /* ===== CENTRED CARD CAROUSEL (3 or more dishes) ===== */
+  .fc-carousel { position: relative; outline: none; }
+
+  .fc-stage {
+    display: grid;
+    padding: 34px 0 38px;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none; -webkit-user-select: none;
+  }
+
+  .food-card {
+    grid-area: 1 / 1;
+    align-self: center; justify-self: center;
+    width: min(380px, 78%);
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 20px 20px 24px;
+    background: var(--c-bg, #e5ead9); color: var(--c-ink, #1f3022);
+    border-radius: 28px; outline: none;
+    box-shadow: 0 18px 40px -24px rgba(20, 42, 24, .55);
+    cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transform: translateX(0) scale(.6);
+    transition: transform .8s cubic-bezier(.22, 1, .36, 1),
+                opacity .6s ease,
+                box-shadow .6s ease;
+  }
+
+  .food-card.is-active {
+    opacity: 1; pointer-events: auto; z-index: 3;
+    transform: translateX(0) scale(1.06);
+    box-shadow: 0 34px 60px -26px rgba(20, 42, 24, .7);
+  }
+  .food-card.is-prev,
+  .food-card.is-next { opacity: .85; pointer-events: auto; z-index: 2; }
+  .food-card.is-prev { transform: translateX(-108%) scale(.84); }
+  .food-card.is-next { transform: translateX(108%)  scale(.84); }
+  .food-card.is-far { opacity: 0; z-index: 1; transform: translateX(0) scale(.6); }
+
+  .food-card:focus-visible { box-shadow: 0 0 0 3px var(--accent-color-2, #c8a86a), 0 28px 54px -22px rgba(0,0,0,.6); }
+
+  /* ===== STATIC LAYOUT (1 or 2 dishes): side by side, no swapping ===== */
+  .fc-static .fc-stage {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch;
+    gap: 28px; overflow: visible; padding: 20px 0 24px;
+  }
+  .fc-static .food-card {
+    grid-area: auto;
+    flex: 0 1 380px; width: auto; max-width: 380px;
+    opacity: 1; pointer-events: auto; z-index: 1;
+    transform: none;
+  }
+  .fc-static .food-card:hover,
+  .fc-static .food-card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 54px -24px rgba(20, 42, 24, .65);
+  }
+  .fc-static .fc-controls { display: none; }
+
+  .food-img {
+    width: 100%; aspect-ratio: 4 / 3;
+    border-radius: 20px; overflow: hidden;
+    background: var(--c-media, rgba(0, 0, 0, .12));
+    display: flex; align-items: center; justify-content: center; font-size: 54px;
+  }
+  .food-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+  }
+  .food-card.is-active:hover .food-img img,
+  .fc-static .food-card:hover .food-img img { transform: scale(1.07); }
+
+  .food-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-3, 'DM Sans', sans-serif);
+    font-size: .88rem; color: var(--c-soft);
+  }
+  .food-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--c-dot); }
+
+  .food-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .food-name {
+    font-family: var(--font-1, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.2rem; font-weight: 700; line-height: 1.3;
+    letter-spacing: -.2px; margin: 0; color: var(--c-ink);
+  }
+  .food-arrow {
+    flex: 0 0 auto; color: var(--c-soft); font-size: 1rem; margin-top: 4px;
+    transition: transform .3s ease;
+  }
+  .food-card.is-active:hover .food-arrow,
+  .fc-static .food-card:hover .food-arrow { transform: translate(3px, -3px); }
+
+  .food-desc {
+    font-family: var(--font-3, 'DM Sans', sans-serif);
+    font-size: .98rem; line-height: 1.6; color: var(--c-soft); margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .food-foot {
+    display: flex; align-items: center; gap: 14px; margin-top: auto;
+    font-family: var(--font-3, 'DM Sans', sans-serif);
+  }
+  .food-pill {
+    padding: 8px 18px; border-radius: 100px;
+    background: var(--c-pill); color: var(--c-ink);
+    font-size: .88rem; font-weight: 600;
+  }
+  .food-price {
+    font-family: var(--font-1, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.05rem; font-weight: 800; color: var(--c-price);
+  }
+
+  /* carousel controls */
+  .fc-controls { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .fc-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1.5px solid rgba(26, 30, 22, .18); background: #fff;
+    color: var(--accent-color, #2c5f1a); font-size: .85rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .fc-btn:hover {
+    background: var(--accent-color, #2c5f1a); color: #fff; transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(44, 95, 26, .25);
+  }
+  .fc-count {
+    min-width: 70px; text-align: center;
+    font-family: var(--font-3, 'DM Sans', sans-serif); font-size: .95rem; font-weight: 700;
+    color: var(--text-color, #163017); letter-spacing: 1px;
+  }
+
+  .menu-cta { text-align: center; margin-top: 20px; }
+
+  @media (max-width: 991px) { .menu-creative { padding: 70px 0; } }
+  @media (max-width: 767px) {
+    .menu-creative { padding: 40px 0 56px; }
+    .menu-nav { margin-bottom: 40px; }
+    .food-card { width: min(340px, 76%); border-radius: 24px; padding: 16px 16px 20px; }
+    .food-card.is-prev { transform: translateX(-100%) scale(.82); }
+    .food-card.is-next { transform: translateX(100%)  scale(.82); }
+    .food-card.is-prev, .food-card.is-next { opacity: .55; }
+    .fc-static .food-card { flex-basis: 100%; width: auto; max-width: 380px; }
+  }
+
+  /* ===== FOOD DETAIL MODAL (takes the colour of the clicked card) ===== */
+  .food-modal-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(10, 14, 10, .6);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+  .food-modal-overlay.active { opacity: 1; visibility: visible; }
+
+  .food-modal-box {
+    --c-bg:#e5ead9; --c-media:#d3dac3; --c-ink:#1f3022; --c-soft:rgba(31,48,34,.74);
+    --c-pill:rgba(31,48,34,.10); --c-price:#8a5f16;
+    --c-btn-bg:#2c5f1a; --c-btn-ink:#fff; --c-line:rgba(31,48,34,.3);
+
+    position: relative; width: 100%; max-width: 880px; max-height: 90vh; overflow-y: auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--c-bg); color: var(--c-ink); border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+    transform: translateY(24px) scale(.97);
+    transition: transform .35s cubic-bezier(.34, 1.2, .64, 1);
+  }
+  .food-modal-overlay.active .food-modal-box { transform: none; }
+
+  .food-modal-close {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    width: 40px; height: 40px; border: none; border-radius: 50%;
+    background: var(--c-pill); color: var(--c-ink); font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+  }
+  .food-modal-close:hover { background: var(--c-btn-bg); color: var(--c-btn-ink); transform: rotate(90deg); }
+
+  .food-modal-media {
+    min-height: 100%; background: var(--c-media); border-radius: 28px 0 0 28px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 80px;
+  }
+  .food-modal-media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 340px; }
+
+  .food-modal-body { padding: 44px 36px 36px; display: flex; flex-direction: column; gap: 16px; }
+  .food-modal-tag {
+    align-self: flex-start; padding: 7px 16px; border-radius: 100px;
+    background: var(--c-pill); color: var(--c-ink);
+    font-family: var(--font-3, 'DM Sans', sans-serif); font-size: .8rem; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+  }
+  .food-modal-name {
+    font-family: var(--font-1, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; margin: 0; color: var(--c-ink);
+    padding-right: 36px;
+  }
+  .food-modal-price {
+    font-family: var(--font-1, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.5rem; font-weight: 800; color: var(--c-price);
+  }
+  .food-modal-desc {
+    font-family: var(--font-3, 'DM Sans', sans-serif);
+    font-size: 1.02rem; line-height: 1.8; color: var(--c-soft); margin: 0;
+  }
+  .food-modal-actions { margin-top: auto; padding-top: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .food-modal-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px;
+    border-radius: 100px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+    font-family: var(--font-3, 'DM Sans', sans-serif); font-size: .92rem; font-weight: 700;
+    text-transform: none; letter-spacing: .2px;
+    transition: background .3s ease, color .3s ease, gap .3s ease, border-color .3s ease;
+  }
+  .food-modal-btn.primary { background: var(--c-btn-bg); color: var(--c-btn-ink); }
+  .food-modal-btn.primary:hover { gap: 14px; filter: brightness(1.12); color: var(--c-btn-ink); }
+  .food-modal-btn.ghost { background: transparent; color: var(--c-ink); border-color: var(--c-line); }
+  .food-modal-btn.ghost:hover { background: var(--c-pill); }
+
+  body.food-modal-open { overflow: hidden; }
+
+  @media (max-width: 767px) {
+    .food-modal-box { grid-template-columns: 1fr; max-width: 480px; }
+    .food-modal-media { border-radius: 28px 28px 0 0; }
+    .food-modal-media img { min-height: 0; height: 240px; }
+    .food-modal-body { padding: 26px 22px 26px; }
+  }
+
+  /* =====================================================
+     MEAL TIMINGS SECTION (own heading, under the menu)
+  ===================================================== */
+  .ade-section {
+    --ade-ink: #1f3022;
+    --ade-deep: #243c29;
+    --ade-gold: #ad7d2f;
+    --ade-cream: #f7f5ed;
+    --ade-fill: #374836;
+    --ade-ease: cubic-bezier(.22, 1, .36, 1);
+    --ade-spring: cubic-bezier(.34, 1.56, .64, 1);
+    background-color: var(--ade-cream);
+    background-size: auto;
+    background-position: top center;
+    background-repeat: repeat;
+    padding: clamp(64px, 7vw, 104px) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ade-section::before {
+    content: '';
+    position: absolute; top: -40px; left: -60px;
+    width: 340px; height: 340px;
+    background: url('{% static "ambadyestate-main/bg.png" %}') no-repeat;
+    background-size: 340px 340px; background-position: top left;
+    opacity: 0.85; pointer-events: none; z-index: 0;
+    -webkit-mask-image: radial-gradient(circle at top left, #000 0%, #000 45%, transparent 78%);
+    mask-image: radial-gradient(circle at top left, #000 0%, #000 45%, transparent 78%);
+  }
+  .ade-section::after {
+    content: '';
+    position: absolute; top: -40px; right: -60px;
+    width: 340px; height: 340px;
+    background: url('{% static "ambadyestate-main/bg.png" %}') no-repeat;
+    background-size: 340px 340px; background-position: top right;
+    opacity: 0.85; transform: scaleX(-1); pointer-events: none; z-index: 0;
+    -webkit-mask-image: radial-gradient(circle at top left, #000 0%, #000 45%, transparent 78%);
+    mask-image: radial-gradient(circle at top left, #000 0%, #000 45%, transparent 78%);
+  }
+
+  .ade-showcase { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; }
+
+  /* separate heading for the timings */
+  .ade-head { text-align: center; max-width: 700px; margin: 0 auto 44px; }
+  .ade-kicker {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent-color-2, #9c8a4f);
+  }
+  .ade-head h2 {
+    margin: 0 0 14px;
+    color: var(--text-color, #1a1e16);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.4rem; font-weight: 800; line-height: 1.2;
+    letter-spacing: normal; text-transform: none;
+  }
+  .ade-head p {
+    margin: 0; color: #65685e;
+    font: 400 clamp(.96rem, 1.15vw, 1.05rem)/1.75 'Plus Jakarta Sans', sans-serif;
+  }
+  @media (max-width: 575px) { .ade-kicker { font-size: 0.8rem; letter-spacing: 1.5px; } }
+
+  /* ---------- Schedule ---------- */
+  .ade-schedule {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ade-schedule-item {
+    --ink: #1f3022;
+    --soft: rgba(31, 48, 34, .74);
+    --line: rgba(31, 48, 34, .2);
+    --chip: rgba(255, 255, 255, .6);
+    --acc: #8a5f16;
+    --track: rgba(31, 48, 34, .14);
+
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px 24px 22px;
+    border-radius: 24px;
+    color: var(--ink);
+    outline: none;
+    box-shadow: 0 18px 36px -30px rgba(31, 48, 34, .8);
+    transition: transform .4s var(--ade-ease), box-shadow .4s ease;
+  }
+  .ade-schedule-item:hover,
+  .ade-schedule-item:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 44px -28px rgba(31, 48, 34, .75);
+  }
+  .ade-schedule-item:focus-visible { outline: 3px solid var(--ade-gold); outline-offset: 3px; }
+
+  .ade-breakfast { background: #e5ead9; }
+  .ade-lunch     { background: #c9d1b7; }
+  .ade-tea {
+    background: #879773;
+    --ink: #13210f; --soft: rgba(19, 33, 15, .82); --line: rgba(19, 33, 15, .3);
+    --acc: #3f2c06; --track: rgba(19, 33, 15, .18);
+  }
+  .ade-dinner {
+    background: #263c29;
+    --ink: #fffdf5; --soft: rgba(255, 253, 245, .78); --line: rgba(255, 255, 255, .22);
+    --chip: rgba(255, 255, 255, .14); --acc: #e3c27a; --track: rgba(255, 255, 255, .18);
+  }
+
+  /* big leaf watermark, bottom right */
+  .ade-card-leaf {
+    position: absolute;
+    right: -14px;
+    bottom: 34px;
+    z-index: -1;
+    font-size: 7rem;
+    color: var(--ink);
+    opacity: .06;
+    transform: rotate(-18deg);
+    pointer-events: none;
+  }
+
+  /* top row: icon + meal name + live badge */
+  .ade-top { display: flex; align-items: center; gap: 12px; }
+  .ade-meal-icon {
+    flex: 0 0 auto;
+    display: grid; place-items: center;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--chip);
+    color: var(--acc);
+    font-size: 1.05rem;
+  }
+  .ade-meal {
+    margin: 0;
+    font: 600 clamp(1.3rem, 1.6vw, 1.55rem)/1.15 'Fraunces', Georgia, serif;
+    color: var(--ink);
+  }
+
+  .ade-badge {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px;
+    border-radius: 100px;
+    background: var(--ink);
+    color: #fff;
+    font: 700 .74rem/1 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap;
+  }
+  .ade-dinner .ade-badge { color: #13210f; }
+  .ade-badge[hidden] { display: none; }
+  .ade-badge::before {
+    content: '';
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #7bd17b;
+    animation: adePulse 1.8s ease-in-out infinite;
+  }
+  .ade-schedule-item.is-next .ade-badge::before { background: #e3c27a; animation: none; }
+  .ade-schedule-item.is-now { box-shadow: 0 0 0 2px var(--acc), 0 24px 40px -28px rgba(31, 48, 34, .8); }
+
+  @keyframes adePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .45; transform: scale(.7); }
+  }
+
+  /* time */
+  .ade-time { display: flex; flex-direction: column; gap: 6px; }
+  .ade-start {
+    font: 600 clamp(2rem, 14cqw, 2.7rem)/1 'Fraunces', Georgia, serif;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .ade-end {
+    font: 600 .98rem/1.3 'Plus Jakarta Sans', sans-serif;
+    color: var(--soft);
+  }
+
+  /* day strip: where the meal sits between 7 AM and 10 PM */
+  .ade-day { margin-top: -4px; }
+  .ade-day-track {
+    position: relative;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--track);
+  }
+  .ade-day-track::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--s);
+    width: var(--w);
+    border-radius: 6px;
+    background: var(--acc);
+  }
+  .ade-day-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 7px;
+    font: 600 .72rem/1 'Plus Jakarta Sans', sans-serif;
+    color: var(--soft);
+  }
+
+  /* note footer */
+  .ade-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font: 600 .95rem/1.45 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink);
+  }
+  .ade-note i { margin-top: 3px; color: var(--acc); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1180px) {
+    .ade-schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .ade-head h2 { font-size: 1.8rem; }
+    .ade-section::before,
+    .ade-section::after { width: 220px; height: 220px; background-size: 220px 220px; }
+  }
+  @media (max-width: 680px) {
+    .ade-section { padding: 54px 0 64px; }
+    .ade-schedule { grid-template-columns: 1fr; gap: 14px; }
+    .ade-schedule-item { gap: 18px; padding: 22px 20px 20px; }
+  }
+  @media (max-width: 480px) {
+    .ade-head h2 { font-size: 1.6rem; }
+    .ade-section::before,
+    .ade-section::after { width: 160px; height: 160px; background-size: 160px 160px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ade-badge::before { animation: none !important; }
+    .ade-schedule-item, .food-card, .food-img img, .food-modal-box { transition: none !important; }
+    .ade-schedule-item:hover, .ade-schedule-item:focus-visible { transform: none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="about-hero-section">
+  <div class="about-hero-bg" style="background-image: url('{% static 'ambadyestate-main/image/new/re.webp' %}');"></div>
+  <div class="about-hero-overlay"></div>
+  <div class="r-container about-hero-content">
+    <span class="about-hero-breadcrumb">
+      <a href="{% url 'ambadyestate_app:home' %}">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>Restaurant</span>
+    </span>
+    <h1 class="about-hero-title">Our Restaurant</h1>
+    <p class="about-hero-sub">Pure vegetarian, organic food made with fresh estate-grown and locally sourced ingredients.</p>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<div class="section bg-attach-cover menu-creative" style="background-image: url('{% static 'ambadyestate-main/bg.png' %}');">
+  <div class="menu-wrap">
+    {% if categories %}
+
+      <div class="menu-head">
+        <div class="menu-eyebrow">Fresh from the kitchen</div>
+        <h2 class="menu-title">What's Special at the Estate Today</h2>
+        <p class="menu-lead">Choose a meal time to see what our kitchen is serving.</p>
+      </div>
+
+      <div class="menu-nav" id="menuFilters">
+        <button type="button" class="btn btn-accent menu-filter active" data-filter="all">All</button>
+        {% for category in categories %}
+          <button type="button" class="btn btn-accent menu-filter" data-filter="{{ category.slug }}">{{ category.name }}</button>
+        {% endfor %}
+      </div>
+
+      {% for category in categories %}
+      <div class="menu-section" id="{{ category.slug }}" data-category="{{ category.slug }}">
+        <h3 class="menu-section-title">{{ category.name }}</h3>
+
+        <div class="fc-carousel" tabindex="0" aria-roledescription="carousel" aria-label="{{ category.name }} dishes">
+          <div class="fc-stage">
+            {% for item in category.active_items %}
+            <div class="food-card" role="button" tabindex="-1"
+                 data-name="{{ item.name }}"
+                 data-category="{{ category.name }}"
+                 data-price="₹{{ item.price|floatformat:'-2' }}"
+                 data-image="{% if item.image %}{{ item.image.url }}{% endif %}"
+                 aria-label="View details of {{ item.name }}">
+
+              <div class="food-img">
+                {% if item.image %}
+                  <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy" draggable="false">
+                {% else %}
+                  🍃
+                {% endif %}
+              </div>
+
+              <div class="food-meta">
+                <span>{{ category.name }}</span>
+                <span class="dot"></span>
+                <span>Estate kitchen</span>
+              </div>
+
+              <div class="food-title-row">
+                <h4 class="food-name">{{ item.name }}</h4>
+                <i class="fa-solid fa-arrow-up-right-from-square food-arrow" aria-hidden="true"></i>
+              </div>
+
+              {% if item.description %}
+                <p class="food-desc">{{ item.description }}</p>
+              {% endif %}
+
+              <div class="food-foot">
+                <span class="food-pill">{{ category.name }}</span>
+                <span class="food-price">₹{{ item.price|floatformat:"-2" }}</span>
+              </div>
+
+              <div class="food-full-desc" hidden>{{ item.description|linebreaksbr }}</div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="fc-controls">
+            <button type="button" class="fc-btn fc-prev" aria-label="Previous dish"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="fc-count" aria-live="polite"></span>
+            <button type="button" class="fc-btn fc-next" aria-label="Next dish"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="menu-cta">
+        <a href="{% url 'ambadyestate_app:contact_page' %}" class="btn btn-accent px-4 py-3">Contact Us</a>
+      </div>
+    {% else %}
+      <p style="text-align:center; color:#666;">The menu will be available soon.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ===== FOOD DETAIL MODAL ===== -->
+<div class="food-modal-overlay" id="foodModal" aria-hidden="true">
+  <div class="food-modal-box" id="foodModalBox" data-tone="0" role="dialog" aria-modal="true" aria-labelledby="foodModalName">
+    <button type="button" class="food-modal-close" id="foodModalClose" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="food-modal-media" id="foodModalMedia"></div>
+
+    <div class="food-modal-body">
+      <span class="food-modal-tag" id="foodModalTag"></span>
+      <h3 class="food-modal-name" id="foodModalName"></h3>
+      <span class="food-modal-price" id="foodModalPrice"></span>
+      <p class="food-modal-desc" id="foodModalDesc"></p>
+
+      <div class="food-modal-actions">
+        <a href="{% url 'ambadyestate_app:contact_page' %}" class="food-modal-btn primary">
+          <span>Contact Us</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <button type="button" class="food-modal-btn ghost" id="foodModalDismiss">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MEAL TIMINGS (separate heading, under the menu) ===== -->
+<div class="ade-section" id="restaurant" style="background-image: url('{% static 'ambadyestate-main/bg.png' %}');">
+    <div class="r-container">
+        <div class="ade-showcase">
+
+            <div class="ade-head">
+                <div class="ade-kicker">
+                    <span>Dining Hours</span>
+                    <svg width="26" height="14" viewBox="0 0 26 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 12C6 4 10 2 14 6c3 3 6-1 11-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M21 1c1 1 2 2 4 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2>Our Meal Timings</h2>
+                <p>Plan your day around the estate kitchen. Here is when each meal is served.</p>
+            </div>
+
+            <!--
+              data-start / data-end = minutes from midnight (used by the "Serving now" badge)
+              --s / --w = position and width of the strip segment (7 AM = 0%, 10 PM = 100%)
+            -->
+            <div class="ade-schedule" aria-label="Daily dining times">
+
+                <article class="ade-schedule-item ade-breakfast" tabindex="0" data-start="510" data-end="630" style="--s:10%; --w:13.33%;">
+                    <span class="ade-card-leaf" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+                    <div class="ade-top">
+                        <span class="ade-meal-icon" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+                        <h3 class="ade-meal">Breakfast</h3>
+                        <span class="ade-badge" hidden></span>
+                    </div>
+                    <div class="ade-time">
+                        <span class="ade-start">8:30 AM</span>
+                        <span class="ade-end">until 10:30 AM</span>
+                    </div>
+                    <div class="ade-day" aria-hidden="true">
+                        <div class="ade-day-track"></div>
+                        <div class="ade-day-labels"><span>7 AM</span><span>10 PM</span></div>
+                    </div>
+                    <div class="ade-note"><i class="fa-solid fa-circle-check"></i><span>Included in package</span></div>
+                </article>
+
+                <article class="ade-schedule-item ade-lunch" tabindex="0" data-start="750" data-end="870" style="--s:36.67%; --w:13.33%;">
+                    <span class="ade-card-leaf" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+                    <div class="ade-top">
+                        <span class="ade-meal-icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+                        <h3 class="ade-meal">Lunch</h3>
+                        <span class="ade-badge" hidden></span>
+                    </div>
+                    <div class="ade-time">
+                        <span class="ade-start">12:30 PM</span>
+                        <span class="ade-end">until 2:30 PM</span>
+                    </div>
+                    <div class="ade-day" aria-hidden="true">
+                        <div class="ade-day-track"></div>
+                        <div class="ade-day-labels"><span>7 AM</span><span>10 PM</span></div>
+                    </div>
+                    <div class="ade-note"><i class="fa-solid fa-bell-concierge"></i><span>&Agrave; la carte. Pre-order 30 min before.</span></div>
+                </article>
+
+                <article class="ade-schedule-item ade-tea" tabindex="0" data-start="960" data-end="1080" style="--s:60%; --w:13.33%;">
+                    <span class="ade-card-leaf" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+                    <div class="ade-top">
+                        <span class="ade-meal-icon" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></span>
+                        <h3 class="ade-meal">Afternoon tea</h3>
+                        <span class="ade-badge" hidden></span>
+                    </div>
+                    <div class="ade-time">
+                        <span class="ade-start">4:00 PM</span>
+                        <span class="ade-end">until 6:00 PM</span>
+                    </div>
+                    <div class="ade-day" aria-hidden="true">
+                        <div class="ade-day-track"></div>
+                        <div class="ade-day-labels"><span>7 AM</span><span>10 PM</span></div>
+                    </div>
+                    <div class="ade-note"><i class="fa-solid fa-circle-check"></i><span>Complimentary high tea</span></div>
+                </article>
+
+                <article class="ade-schedule-item ade-dinner" tabindex="0" data-start="1050" data-end="1170" style="--s:83.33%; --w:13.33%;">
+                    <span class="ade-card-leaf" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+                    <div class="ade-top">
+                        <span class="ade-meal-icon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span>
+                        <h3 class="ade-meal">Dinner</h3>
+                        <span class="ade-badge" hidden></span>
+                    </div>
+                    <div class="ade-time">
+                        <span class="ade-start">7:30 PM</span>
+                        <span class="ade-end">until 9:30 PM</span>
+                    </div>
+                    <div class="ade-day" aria-hidden="true">
+                        <div class="ade-day-track"></div>
+                        <div class="ade-day-labels"><span>7 AM</span><span>10 PM</span></div>
+                    </div>
+                    <div class="ade-note"><i class="fa-solid fa-bell-concierge"></i><span>&Agrave; la carte. Pre-order by 6:00 PM.</span></div>
+                </article>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- Category filter ---------- */
+  var filters = document.querySelectorAll('#menuFilters .menu-filter');
+  var sections = document.querySelectorAll('.menu-section');
+
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.dataset.filter;
+      filters.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      sections.forEach(function (s) {
+        s.classList.toggle('is-hidden', target !== 'all' && s.dataset.category !== target);
+      });
+    });
+  });
+
+  /* ---------- Food detail modal ---------- */
+  var overlay = document.getElementById('foodModal');
+  var modalBox = document.getElementById('foodModalBox');
+  var modalOpen = false;
+  var lastFocus = null;
+
+  function openModal(card) {
+    if (!overlay) return;
+    lastFocus = card;
+    var media = document.getElementById('foodModalMedia');
+    var img = card.getAttribute('data-image');
+
+    modalBox.setAttribute('data-tone', card.getAttribute('data-tone') || '0');
+
+    media.innerHTML = '';
+    if (img) {
+      var el = document.createElement('img');
+      el.src = img;
+      el.alt = card.getAttribute('data-name');
+      media.appendChild(el);
+    } else {
+      media.textContent = '🍃';
+    }
+
+    document.getElementById('foodModalTag').textContent = card.getAttribute('data-category');
+    document.getElementById('foodModalName').textContent = card.getAttribute('data-name');
+    document.getElementById('foodModalPrice').textContent = card.getAttribute('data-price');
+
+    var descEl = document.getElementById('foodModalDesc');
+    var full = card.querySelector('.food-full-desc');
+    var html = full ? full.innerHTML.trim() : '';
+    descEl.innerHTML = html;
+    descEl.style.display = html ? '' : 'none';
+
+    modalOpen = true;
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('food-modal-open');
+    document.getElementById('foodModalClose').focus();
+  }
+
+  function closeModal() {
+    if (!overlay) return;
+    modalOpen = false;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('food-modal-open');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+    document.dispatchEvent(new Event('foodmodalclose'));
+  }
+
+  if (overlay) {
+    document.getElementById('foodModalClose').addEventListener('click', closeModal);
+    document.getElementById('foodModalDismiss').addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalOpen) closeModal();
+    });
+  }
+
+  /* ---------- One block per category ---------- */
+  document.querySelectorAll('.fc-carousel').forEach(function (root) {
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.food-card'));
+    var n = cards.length;
+    if (!n) return;
+
+    cards.forEach(function (c, i) { c.setAttribute('data-tone', i % 4); });
+
+    /* 1 or 2 dishes: side by side, no swapping */
+    if (n <= 2) {
+      root.classList.add('fc-static');
+      cards.forEach(function (card) {
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('click', function () { openModal(card); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); }
+        });
+      });
+      return;
+    }
+
+    /* 3 or more dishes: centred carousel */
+    var stage = root.querySelector('.fc-stage');
+    var counter = root.querySelector('.fc-count');
+    var DELAY = 3500;
+    var cur = 0, timer = null;
+    var visible = false, hovering = false, dragging = false, moved = false;
+
+    function render() {
+      cards.forEach(function (card, i) {
+        var off = (i - cur + n) % n;
+        card.classList.remove('is-active', 'is-prev', 'is-next', 'is-far');
+        if (off === 0) card.classList.add('is-active');
+        else if (off === 1) card.classList.add('is-next');
+        else if (off === n - 1) card.classList.add('is-prev');
+        else card.classList.add('is-far');
+        card.setAttribute('tabindex', off === 0 ? '0' : '-1');
+      });
+      if (counter) counter.textContent = (cur + 1) + ' / ' + n;
+    }
+
+    function shouldRun() {
+      return visible && !hovering && !dragging && !modalOpen && !document.hidden;
+    }
+    function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+    function schedule() {
+      stop();
+      if (!shouldRun()) return;
+      timer = setTimeout(function () { go(cur + 1); }, DELAY);
+    }
+    function go(i) {
+      cur = (i % n + n) % n;
+      render();
+      schedule();
+    }
+
+    cards.forEach(function (card, i) {
+      card.addEventListener('click', function () {
+        if (moved) return;
+        if (i === cur) openModal(card); else go(i);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (i === cur) openModal(card); else go(i);
+        }
+      });
+    });
+
+    root.querySelector('.fc-prev').addEventListener('click', function () { go(cur - 1); });
+    root.querySelector('.fc-next').addEventListener('click', function () { go(cur + 1); });
+
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft')  { go(cur - 1); e.preventDefault(); }
+    });
+
+    stage.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      hovering = true; stop();
+    });
+    stage.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'touch') return;
+      hovering = false; schedule();
+    });
+
+    var startX = null;
+    stage.addEventListener('pointerdown', function (e) {
+      startX = e.clientX; moved = false; dragging = true; stop();
+    });
+    function endDrag(e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      startX = null; dragging = false;
+      if (Math.abs(dx) > 45) {
+        moved = true;
+        setTimeout(function () { moved = false; }, 0);
+        go(cur + (dx < 0 ? 1 : -1));
+      } else {
+        schedule();
+      }
+    }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        schedule();
+      }, { threshold: 0.35 }).observe(root);
+    } else {
+      visible = true;
+    }
+
+    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('foodmodalclose', schedule);
+
+    document.querySelectorAll('#menuFilters .menu-filter').forEach(function (b) {
+      b.addEventListener('click', function () { setTimeout(schedule, 50); });
+    });
+
+    render();
+    schedule();
+  });
+
+  /* ---------- Meal timings: "Serving now" / "Up next" badge (India time) ---------- */
+  var mealCards = Array.prototype.slice.call(
+    document.querySelectorAll('#restaurant .ade-schedule-item')
+  );
+
+  function minutesNowIST() {
+    var parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    var h = 0, m = 0;
+    parts.forEach(function (p) {
+      if (p.type === 'hour') h = parseInt(p.value, 10);
+      if (p.type === 'minute') m = parseInt(p.value, 10);
+    });
+    return h * 60 + m;
+  }
+
+  function updateMealBadges() {
+    var now = minutesNowIST();
+    var nextIdx = -1;
+
+    mealCards.forEach(function (card, i) {
+      var s = +card.dataset.start, e = +card.dataset.end;
+      var badge = card.querySelector('.ade-badge');
+      card.classList.remove('is-now', 'is-next');
+      badge.hidden = true;
+
+      if (now >= s && now < e) {
+        card.classList.add('is-now');
+        badge.textContent = 'Serving now';
+        badge.hidden = false;
+      } else if (now < s && nextIdx === -1) {
+        nextIdx = i;
+      }
+    });
+
+    var anyNow = mealCards.some(function (c) { return c.classList.contains('is-now'); });
+    if (!anyNow && nextIdx !== -1) {
+      var next = mealCards[nextIdx];
+      var nb = next.querySelector('.ade-badge');
+      next.classList.add('is-next');
+      nb.textContent = 'Up next';
+      nb.hidden = false;
+    }
+  }
+
+  if (mealCards.length) {
+    updateMealBadges();
+    setInterval(updateMealBadges, 60000);
+  }
+});
+</script>
+
+{% endblock %}

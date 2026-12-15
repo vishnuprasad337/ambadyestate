@@ -148,8 +148,8 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # SUPABASE S3 STORAGE
 # ============================================================
 
-AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
-AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID","b55edb4d24d2ce4ddd8391440adb4658")
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY","dd48a819442050dd337b7395bbadc37c7db17ebc98de04640e850e869735402f")
 
 AWS_STORAGE_BUCKET_NAME = os.environ.get(
     "AWS_STORAGE_BUCKET_NAME",
@@ -209,8 +209,8 @@ STORAGES = {
 MEDIA_URL = f"https://bfjfxupkcufrsoegciul.supabase.co/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}/"
 # ============================================================
 
-AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
-AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID","b55edb4d24d2ce4ddd8391440adb4658")
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY","dd48a819442050dd337b7395bbadc37c7db17ebc98de04640e850e869735402f")
 
 AWS_STORAGE_BUCKET_NAME = os.environ.get(
     "AWS_STORAGE_BUCKET_NAME",

@@ -1187,16 +1187,22 @@ def nearby_destination_details(request, slug):
 
 
 def gallery(request):
-    categories = Category.objects.all().order_by("name")
-    images = GalleryImage.objects.select_related("category").order_by("-uploaded_at")
+    # first added category comes first in the filter tabs
+    categories = Category.objects.all().order_by("created_at", "id")
+
+    # grouped by category (same order as tabs), first added image first
+    images = GalleryImage.objects.select_related("category").order_by(
+        "category__created_at", "category_id", "uploaded_at", "id"
+    )
+
     activities = Activity.objects.all().order_by('-created_at')[:6]
-    packages = Package.objects.filter(status="active").order_by('-created_at')[:6]  
+    packages = Package.objects.filter(status="active").order_by('-created_at')[:6]
 
     context = {
         "categories": categories,
         "images": images,
         "activities": activities,
-        "packages": packages,  
+        "packages": packages,
     }
     return render(request, "front-end/gallery.html", context)
 from django.shortcuts import render
@@ -1212,3 +1218,110 @@ def nearby_destinations_page(request):
         'destinations': destinations,
         
     })
+
+
+# --------- Restaurant management ---------
+from .models import MenuCategory, FoodItem
+from .forms import MenuCategoryForm, FoodItemForm
+
+
+def _form_errors(form):
+    return " ".join(
+        f"{form.fields[f].label or f.replace('_', ' ').title() if f in form.fields else f}: {', '.join(e)}"
+        for f, e in form.errors.items()
+    )
+
+
+@login_required
+def restaurant_list(request):
+    categories = MenuCategory.objects.prefetch_related("items")
+    return render(request, "admin_pages/restaurant_list.html", {
+        "categories": categories,
+        "category_form": MenuCategoryForm(),
+        "item_form": FoodItemForm(),
+    })
+
+
+# ----- Categories -----
+@login_required
+def menu_category_add(request):
+    if request.method == "POST":
+        form = MenuCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Category added.")
+        else:
+            messages.error(request, _form_errors(form))
+    return redirect("ambadyestate_app:restaurant_list")
+
+
+@login_required
+def menu_category_update(request, slug):
+    category = get_object_or_404(MenuCategory, slug=slug)
+    if request.method == "POST":
+        form = MenuCategoryForm(request.POST, instance=category)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Category updated.")
+        else:
+            messages.error(request, _form_errors(form))
+    return redirect("ambadyestate_app:restaurant_list")
+
+
+@login_required
+def menu_category_delete(request, slug):
+    category = get_object_or_404(MenuCategory, slug=slug)
+    if request.method == "POST":
+        category.delete()  # also deletes its food items (CASCADE)
+        messages.success(request, "Category and its items deleted.")
+    return redirect("ambadyestate_app:restaurant_list")
+
+
+# ----- Food items -----
+@login_required
+def food_item_add(request):
+    if request.method == "POST":
+        form = FoodItemForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Food item added.")
+        else:
+            messages.error(request, _form_errors(form))
+    return redirect("ambadyestate_app:restaurant_list")
+
+
+@login_required
+def food_item_update(request, slug):
+    item = get_object_or_404(FoodItem, slug=slug)
+    if request.method == "POST":
+        form = FoodItemForm(request.POST, request.FILES, instance=item)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Food item updated.")
+        else:
+            messages.error(request, _form_errors(form))
+    return redirect("ambadyestate_app:restaurant_list")
+
+
+@login_required
+def food_item_delete(request, slug):
+    item = get_object_or_404(FoodItem, slug=slug)
+    if request.method == "POST":
+        item.delete()
+        messages.success(request, "Food item deleted.")
+    return redirect("ambadyestate_app:restaurant_list")
+
+
+from django.db.models import Prefetch
+
+
+def restaurant_page(request):
+    active_items = FoodItem.objects.filter(status="active").order_by("name")
+    categories = (
+        MenuCategory.objects.filter(status="active")
+        .prefetch_related(Prefetch("items", queryset=active_items, to_attr="active_items"))
+    )
+    # hide categories that have no active food items
+    categories = [c for c in categories if c.active_items]
+
+    return render(request, "front-end/restaurant.html", {"categories": categories})
