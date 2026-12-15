@@ -13,10 +13,13 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 import os
 import dj_database_url
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+from dotenv import load_dotenv
+
+# Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
+# Load environment variables
+load_dotenv(BASE_DIR / '.env')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
@@ -87,15 +90,11 @@ WSGI_APPLICATION = 'ambadyestate.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=os.getenv(
-            'DATABASE_URL',
-            'postgresql://postgres.bfjfxupkcufrsoegciul:M1l683FrLohaEAjy@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres'
-        ),
+        default=os.getenv('DATABASE_URL'),
         conn_max_age=600,
         conn_health_checks=True,
     )
 }
-
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -148,23 +147,15 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # SUPABASE S3 STORAGE
 # ============================================================
 
-AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID","b55edb4d24d2ce4ddd8391440adb4658")
-AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY","dd48a819442050dd337b7395bbadc37c7db17ebc98de04640e850e869735402f")
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
 
-AWS_STORAGE_BUCKET_NAME = os.environ.get(
-    "AWS_STORAGE_BUCKET_NAME",
-    "media"
-)
-
+AWS_STORAGE_BUCKET_NAME = os.environ.get("AWS_STORAGE_BUCKET_NAME", "media")
 AWS_S3_ENDPOINT_URL = os.environ.get(
     "AWS_S3_ENDPOINT_URL",
-    "https://bfjfxupkcufrsoegciul.storage.supabase.co/storage/v1/s3"
+    "https://bfjfxupkcufrsoegciul.storage.supabase.co/storage/v1/s3",
 )
-
-AWS_S3_REGION_NAME = os.environ.get(
-    "AWS_S3_REGION_NAME",
-    "ap-northeast-1"
-)
+AWS_S3_REGION_NAME = os.environ.get("AWS_S3_REGION_NAME", "ap-northeast-1")
 
 AWS_S3_FILE_OVERWRITE = True
 AWS_DEFAULT_ACL = None
@@ -172,16 +163,10 @@ AWS_QUERYSTRING_AUTH = False
 AWS_S3_SIGNATURE_VERSION = "s3v4"
 AWS_S3_ADDRESSING_STYLE = "path"
 
-# This is the public CDN host Supabase actually serves files from.
-# Without this, django-storages builds URLs against the S3-protocol
-# endpoint (AWS_S3_ENDPOINT_URL), which requires a signed request and
-# returns AccessDenied for plain <img src> requests — that's why
-# uploads succeed but images don't render on the site.
 AWS_S3_CUSTOM_DOMAIN = os.environ.get(
     "AWS_S3_CUSTOM_DOMAIN",
-    f"bfjfxupkcufrsoegciul.supabase.co/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}"
+    f"bfjfxupkcufrsoegciul.supabase.co/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}",
 )
-
 
 STORAGES = {
     "default": {
@@ -199,71 +184,19 @@ STORAGES = {
             "signature_version": "s3v4",
         },
     },
-
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
-
-
-MEDIA_URL = f"https://bfjfxupkcufrsoegciul.supabase.co/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}/"
-# ============================================================
-
-AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID","b55edb4d24d2ce4ddd8391440adb4658")
-AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY","dd48a819442050dd337b7395bbadc37c7db17ebc98de04640e850e869735402f")
-
-AWS_STORAGE_BUCKET_NAME = os.environ.get(
-    "AWS_STORAGE_BUCKET_NAME",
-    "media"
-)
-
-AWS_S3_ENDPOINT_URL = os.environ.get(
-    "AWS_S3_ENDPOINT_URL",
-    "https://bfjfxupkcufrsoegciul.storage.supabase.co/storage/v1/s3"
-)
-
-AWS_S3_REGION_NAME = os.environ.get(
-    "AWS_S3_REGION_NAME",
-    "ap-northeast-1"
-)
-
-AWS_S3_FILE_OVERWRITE = True
-AWS_DEFAULT_ACL = None
-AWS_QUERYSTRING_AUTH = False
-AWS_S3_SIGNATURE_VERSION = "s3v4"
-AWS_S3_ADDRESSING_STYLE = "path"
-
-
-STORAGES = {
-    "default": {
-        "BACKEND": "storages.backends.s3.S3Storage",
-        "OPTIONS": {
-            "bucket_name": AWS_STORAGE_BUCKET_NAME,
-            "endpoint_url": AWS_S3_ENDPOINT_URL,
-            "region_name": AWS_S3_REGION_NAME,
-            "access_key": AWS_ACCESS_KEY_ID,
-            "secret_key": AWS_SECRET_ACCESS_KEY,
-            "file_overwrite": True,
-            "default_acl": None,
-            "querystring_auth": False,
-            "signature_version": "s3v4",
-        },
-    },
-
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
-    },
-}
-
 
 MEDIA_URL = f"https://bfjfxupkcufrsoegciul.supabase.co/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}/"
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'ambadyestatemnr@gmail.com'
-EMAIL_HOST_PASSWORD = 'xbgy szcu owcg nnfu' 
-DEFAULT_FROM_EMAIL = 'Ambady Estate<ambadyestatemnr@gmail.com>'
-RECAPTCHA_SITE_KEY = '6Lcb-bMtAAAAAFbKLRkW4trtEqWqONWplESIntQA'
-RECAPTCHA_SECRET_KEY = '6Lcb-bMtAAAAAEBG38Alzxit8NV9bHFYKJ2bJIRX'
+EMAIL_HOST = os.environ.get('EMAIL_HOST')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL')
+RECAPTCHA_SITE_KEY = os.environ.get('RECAPTCHA_SITE_KEY')
+RECAPTCHA_SECRET_KEY = os.environ.get('RECAPTCHA_SECRET_KEY')
