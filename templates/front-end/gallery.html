@@ -115,24 +115,22 @@
 <div id="gallery" class="section" style="background-image: url('{% static 'ambadyestate-main/image/pack.png' %}');">
     <div class="r-container">
 
-        <!-- Filter tabs -->
+        <!-- Filter tabs (no "All" tab: the first category is active by default) -->
         <div class="gallery-filter-row">
-            <button type="button" class="gallery-filter-tab active" data-filter="all">All</button>
             {% for category in categories %}
-            <span class="gallery-filter-dot">&bull;</span>
-            <button type="button" class="gallery-filter-tab" data-filter="{{ category.name|lower }}">{{ category.name }}</button>
+                {% if not forloop.first %}<span class="gallery-filter-dot">&bull;</span>{% endif %}
+                <button type="button"
+                        class="gallery-filter-tab{% if forloop.first %} active{% endif %}"
+                        data-filter="{{ category.name|lower }}">{{ category.name }}</button>
             {% endfor %}
         </div>
 
         <!--
             Gallery viewport (pagination container).
-            IMPORTANT: items are rendered as a FLAT pool here (no fixed
-            9-per-page grouping from Django). JS below builds the actual
+            Items are rendered as a FLAT pool here. JS below builds the
             paginated "page-set" groups dynamically, based on whichever
-            filter is currently active. That's what fixes the bug where
-            filtered images only showed up after clicking the pagination
-            arrows — because previously the 9-per-page grouping was baked
-            in at "All" time and never recalculated when a filter changed.
+            filter is currently active, so pages are recalculated on every
+            filter change.
         -->
         <div class="gallery-viewport" id="galleryViewport">
             <div id="galleryItemsPool" style="display:none;">
@@ -555,10 +553,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /**
      * Rebuilds the paginated "page-set" groups from scratch, using only
-     * the items that match the given filter. This is the core fix: pages
-     * are recalculated on every filter change instead of being fixed at
-     * "All" time, so a matching image never gets stranded on a page you
-     * can't see.
+     * the items that match the given filter. Pages are recalculated on
+     * every filter change so a matching image never gets stranded on a
+     * page you can't see.
+     *
+     * The 'all' branch is kept only as a fallback for when there are no
+     * category tabs at all (so the page never renders empty).
      */
     function renderPages(filter) {
         // Clear out any previously built page-sets (items get moved, not deleted)
@@ -603,8 +603,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Initial render: show everything, page 1
-    renderPages('all');
+    // Initial render: show the first (active) category, page 1.
+    // Falls back to showing every image if there are no category tabs.
+    const activeTab = tabs.find((t) => t.classList.contains('active'));
+    renderPages(activeTab ? activeTab.dataset.filter : 'all');
 
     // ===== LIGHTBOX =====
     const lightbox = document.getElementById('galleryLightbox');
