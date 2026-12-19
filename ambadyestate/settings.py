@@ -91,10 +91,13 @@ WSGI_APPLICATION = 'ambadyestate.wsgi.application'
 DATABASES = {
     'default': dj_database_url.config(
         default=os.getenv('DATABASE_URL'),
-        conn_max_age=600,
-        conn_health_checks=True,
+        conn_max_age=0,            # close the connection after every request
+        conn_health_checks=False,
     )
 }
+
+# Needed when using Supabase's transaction pooler (port 6543)
+DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 

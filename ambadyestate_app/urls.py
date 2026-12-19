@@ -121,6 +121,6 @@ path("restaurant/category/<slug:slug>/delete/", views.menu_category_delete, name
 path("restaurant/item/add/", views.food_item_add, name="food_item_add"),
 path("restaurant/item/<slug:slug>/update/", views.food_item_update, name="food_item_update"),
 path("restaurant/item/<slug:slug>/delete/", views.food_item_delete, name="food_item_delete"),
-path("menu/", views.restaurant_page, name="restaurant_page"),
+path("our-restaurant/", views.restaurant_page, name="restaurant_page"),
 ]
 
