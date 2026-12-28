@@ -7,7 +7,7 @@ class AmbadyEstateSitemap(Sitemap):
     protocol = "https"
 
     def get_domain(self, site=None):
-        return "ambadyestate.com"
+        return "www.ambadyestate.com"
 
 
 # --------- Static Pages ---------

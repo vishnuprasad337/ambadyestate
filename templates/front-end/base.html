@@ -23,15 +23,21 @@
     <meta property="og:description" content="{% block og_description %}Experience a peaceful plantation stay at Ambady Estate, Munnar. Stay in colonial cottages, enjoy organic farm-to-table dining, nature walks, and scenic mountain views in Kerala.{% endblock %}">
     <meta property="og:type" content="website">
 
-    <meta name="author" content="Ambady Estate Munnar">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <!-- Replace the absolute paths with relative paths -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'ambadyestate-main/favi.png' %}">
-     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'ambadyestate-main/favi.png' %}">
-     <link rel="icon" type="image/png" sizes="16x16" href="{% static 'ambadyestate-main/favi.png' %}">
-    <link rel="manifest" href="{% static 'ambadyestate-main/site.webmanifest' %}">
+    <meta property="og:url" content="https://www.ambadyestate.com{{ request.path }}">
+<meta property="og:site_name" content="Ambady Estate Munnar">
+<meta property="og:image" content="{% block og_image %}https://www.ambadyestate.com{% static 'ambadyestate-main/image/og-image.jpg' %}{% endblock %}">
+<meta property="og:image:alt" content="{% block og_image_alt %}Ambady Estate plantation stay in Munnar{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="author" content="Ambady Estate Munnar">
+<link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+<!-- Favicons -->
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'ambadyestate-main/favi.png' %}">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'ambadyestate-main/favi.png' %}">
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'ambadyestate-main/favi.png' %}">
+<link rel="manifest" href="{% static 'ambadyestate-main/site.webmanifest' %}">
 
     <title>Ambady Estate Munnar</title>
     <!-- Google Tag Manager -->
