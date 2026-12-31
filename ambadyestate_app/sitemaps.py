@@ -22,6 +22,7 @@ class StaticViewSitemap(AmbadyEstateSitemap):
             "ambadyestate_app:rooms_page",
             "ambadyestate_app:packages_page",
             "ambadyestate_app:activities_page",
+            "ambadyestate_app:restaurant_page",
             "ambadyestate_app:blog_page",
             "ambadyestate_app:contact_page",
             "ambadyestate_app:gallery",
