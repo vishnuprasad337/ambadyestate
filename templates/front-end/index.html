@@ -1819,7 +1819,100 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+{% load static %}
+<!-- ===== RECEPTION AND OFFICE ===== -->
+<section id="reception" class="rcp-section"
+    style="background-image: url('{% static 'ambadyestate-main/bg.png' %}');">
+    <div class="r-container rcp-grid">
 
+        <div class="rcp-copy">
+            <span class="rcp-kicker">Reception and Office</span>
+            <h2>A Warm Welcome, Surrounded by Nature and History</h2>
+            <p>Ambady Estate is just 750 metres off NH85, the Kochi&ndash;Dhanushkodi Highway. The final stretch can be a little bumpy, but once you arrive, you are welcomed by lush greenery, fresh mountain air and the peaceful beauty of Munnar.</p>
+            <p>Our reception and office are always ready to welcome you, answer your questions and help you feel at home. Just beside this welcoming space is a traditional cardamom curing house, more than 100 years old, reflecting the rich plantation history and traditions of Ambady Estate.</p>
+        </div>
+
+        <div class="rcp-media">
+            <img class="no-fade" loading="lazy"
+                 src="{% static 'ambadyestate-main/image/new/cardamom_curing_house_enhanced.webp' %}"
+                 alt="100-year-old cardamom curing house at Ambady Estate, Munnar">
+            <img class="no-fade rcp-second" loading="lazy"
+                 src="{% static 'ambadyestate-main/image/new/cardomon.webp' %}"
+                 alt="Buildings and garden at Ambady Estate, Munnar">
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .rcp-section {
+        padding: 90px 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .rcp-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 56px;
+        align-items: center;
+    }
+    .rcp-kicker {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: 700;
+        color: var(--accent-color-2, #9c8a4f);
+    }
+    .rcp-copy h2 {
+        margin: 0 0 22px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--text-color, #1f3d24);
+    }
+    .rcp-copy p {
+        margin: 0 0 16px;
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: var(--text-color-2, #4b5548);
+    }
+    .rcp-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(31, 61, 36, 0.16);
+    }
+    .rcp-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    /* second photo fades in and out over the first */
+    .rcp-second { opacity: 0; animation: rcpFade 10s ease-in-out infinite; }
+    @keyframes rcpFade {
+        0%, 40%  { opacity: 0; }
+        50%, 90% { opacity: 1; }
+        100%     { opacity: 0; }
+    }
+
+    @media (max-width: 991px) {
+        .rcp-section { padding: 50px 0; }
+        .rcp-section .r-container { padding-left: 20px; padding-right: 20px; }
+        .rcp-grid { grid-template-columns: 1fr; gap: 24px; }
+        .rcp-copy h2 { font-size: 1.7rem; }
+    }
+    /* your other sections drop the background on phones */
+    @media (max-width: 767px) {
+        .rcp-section { background-image: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .rcp-second { animation: none; }
+    }
+</style>
 <!-- ===== MEET THE FOUNDER SECTION ===== -->
 <div id="founder" class="section founder-section">
     <div class="r-container">
