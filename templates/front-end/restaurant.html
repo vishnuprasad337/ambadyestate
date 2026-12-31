@@ -3,17 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="{% static 'ambadyestate-main/css/style.css' %}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/vendor/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/vendor/swiper-bundle.min.css' %}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/vendor/rtmicons.css' %}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/style.css' %}">
+
 <title>Pure Veg Restaurant in Munnar | Ambady Estate</title>
 <meta name="description" content="Discover a pure veg restaurant in Munnar at Ambady Estate. Enjoy fresh, organic vegetarian food, authentic Indian cuisine and estate-grown ingredients.">
+<link rel="canonical" href="https://www.ambadyestate.com{% url 'ambadyestate_app:restaurant_page' %}">
+
 <meta property="og:title" content="Pure Veg Restaurant in Munnar | Ambady Estate">
 <meta property="og:description" content="Experience pure vegetarian dining at Ambady Estate, Munnar, with fresh, locally sourced ingredients, Sattvic food and authentic South and North Indian cuisine.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.ambadyestate.com{% url 'ambadyestate_app:restaurant_page' %}">
+<meta property="og:site_name" content="Ambady Estate Munnar">
+<meta property="og:image" content="https://www.ambadyestate.com{% static 'ambadyestate-main/image/new/re.webp' %}">
+<meta property="og:image:alt" content="Pure veg restaurant at Ambady Estate, Munnar">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Ambady Estate Munnar">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" sizes="180x180" href="{% static 'ambadyestate-main/favi.png' %}">
 <link rel="icon" type="image/png" sizes="32x32" href="{% static 'ambadyestate-main/favi.png' %}">
 <link rel="icon" type="image/png" sizes="16x16" href="{% static 'ambadyestate-main/favi.png' %}">
