@@ -5,7 +5,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="image" href="{% static 'ambadyestate-main/logo-ambadi1.webp' %}" fetchpriority="high">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -615,7 +615,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="r-container">
             <nav class="navbar navbar-expand-xl navbar-light site-navbar">
                 <a class="navbar-brand site-brand" href="{% url 'ambadyestate_app:home' %}">
-                    <img src="{% static 'ambadyestate-main/logo-ambadi1.webp' %}" alt="Ambady Estate">
+                    <img src="{% static 'ambadyestate-main/logo-ambadi1.webp' %}" alt="Ambady Estate" fetchpriority="high">
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <i class="fa-solid fa-bars-staggered"></i>
