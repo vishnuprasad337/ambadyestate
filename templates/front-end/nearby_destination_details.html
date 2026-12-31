@@ -3,6 +3,10 @@
 
 {% block title %}{{ destination.name }} | Ambady Estate Munnar{% endblock %}
 
+{% block meta_description %}{{ destination.name|truncatechars:70 }}: see photos and details, and plan your visit from Ambady Estate, Munnar.{% endblock %}
+
+{% block og_description %}{{ destination.name|truncatechars:70 }}: plan your visit from Ambady Estate, Munnar.{% endblock %}
+
 {% block content %}
 
 <!-- ===== HERO TITLE SECTION ===== -->

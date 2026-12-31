@@ -3,6 +3,10 @@
 
 {% block title %}{{ blog.title }} | Ambady Estate Munnar{% endblock %}
 
+{% block meta_description %}{{ blog.title|truncatechars:90 }} Read the guide from Ambady Estate, your plantation stay in Munnar.{% endblock %}
+
+{% block og_description %}{{ blog.title|truncatechars:90 }} A story from Ambady Estate, Munnar.{% endblock %}
+
 {% block content %}
 
 <div class="blog-page">

@@ -3,6 +3,10 @@
 
 {% block title %}{{ room.room_category|default:"Room" }} | Ambady Estate Munnar{% endblock %}
 
+{% block meta_description %}{{ room.room_category|default:"Our rooms"|truncatechars:70 }}: see photos and details, and enquire about your stay at Ambady Estate, Munnar.{% endblock %}
+
+{% block og_description %}{{ room.room_category|default:"Our rooms"|truncatechars:70 }} at Ambady Estate, Munnar: see photos and enquire about your stay.{% endblock %}
+
 {% block content %}
 
 <div class="room-page">
