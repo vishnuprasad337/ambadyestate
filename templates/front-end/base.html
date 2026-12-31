@@ -7,10 +7,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-     <link rel="stylesheet" href="{% static 'ambadyestate-main/css/style.css' %}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/vendor/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/vendor/swiper-bundle.min.css' %}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/vendor/rtmicons.css' %}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{% static 'ambadyestate-main/css/style.css' %}">
+
+
     <title>{% block title %}Ambady Estate Munnar | Organic Plantation Stay in Kerala{% endblock %}</title>
 
     <meta name="description" content="{% block meta_description %}Stay at Ambady Estate, Munnar: colonial cottages, farm-to-table dining, nature walks and mountain views on a peaceful Kerala plantation.{% endblock %}">
@@ -29,16 +36,14 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="author" content="Ambady Estate Munnar">
-<link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap"
-    rel="stylesheet">
+
 <!-- Favicons -->
 <link rel="apple-touch-icon" sizes="180x180" href="{% static 'ambadyestate-main/favi.png' %}">
 <link rel="icon" type="image/png" sizes="32x32" href="{% static 'ambadyestate-main/favi.png' %}">
 <link rel="icon" type="image/png" sizes="16x16" href="{% static 'ambadyestate-main/favi.png' %}">
 <link rel="manifest" href="{% static 'ambadyestate-main/site.webmanifest' %}">
 
-    <title>Ambady Estate Munnar</title>
+   
     <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
