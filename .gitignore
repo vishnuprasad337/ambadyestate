@@ -16,3 +16,9 @@ static/ambadyestate-main/am5.mp4git add .gitignore
 .env
 
 .env
+
+image_backup/
+compress_images.py
+
+image_backup/
+compress_images.py
