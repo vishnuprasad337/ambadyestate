@@ -167,7 +167,7 @@
 </style>
 
 <!-- ===== ACTIVITIES GRID ===== -->
-<div id="activities-list" class="section" style="background-image: url('{% static 'ambadyestate-main/image/act.png' %}');">
+<div id="activities-list" class="section" style="background-image: url('{% static 'ambadyestate-main/image/act.webp' %}');">
     <div class="r-container d-flex flex-column gap-3">
         <div class="d-flex flex-column gap-3 align-items-center justify-content-center mx-auto text-center"
             style="max-width: 700px;">
@@ -580,7 +580,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- ============================================================
      A DAY AT THE ESTATE  (timeline design + content from the
      complimentary / optional-paid table)
-     Background: act.png (same as #activities-list), shown across this
+     Background: act.webp (same as #activities-list), shown across this
      whole section. "Personalise Your Stay" below has its own section and image. To soften it, raise --day-wash below
      (0 = image at full strength, 0.3 = light cream veil).
      ============================================================ -->
@@ -589,7 +589,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
 <section id="wellness-section" class="day-section day-section-timeline"
-    style="--day-bg: url('{% static 'ambadyestate-main/image/act.png' %}');">
+    style="--day-bg: url('{% static 'ambadyestate-main/image/act.webp' %}');">
     <div class="r-container">
 
         <!-- Heading -->
@@ -741,7 +741,7 @@ document.addEventListener('DOMContentLoaded', function () {
      static folder. The cream veil strength is --day-wash in the
      .day-section-paid CSS rule.
      ============================================================ -->
-{% static 'ambadyestate-main/bg.png' as personalise_bg %}
+{% static 'ambadyestate-main/bg.webp' as personalise_bg %}
 <section id="personalise-section" class="day-section day-section-paid"
     style="--day-bg: url('{{ personalise_bg }}');">
     <div class="r-container">

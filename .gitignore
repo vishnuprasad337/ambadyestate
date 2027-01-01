@@ -22,3 +22,5 @@ compress_images.py
 
 image_backup/
 compress_images.py
+
+compress_more.py
