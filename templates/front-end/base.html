@@ -1150,5 +1150,37 @@ window.addEventListener('load', function () {
   }
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.body.normalize();
 
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var found = [];
+    var node;
+
+    while ((node = walker.nextNode())) {
+        var tag = node.parentNode.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+
+        var text = node.nodeValue.trim();
+        if (text.charAt(0) === '{' && text.indexOf('"@context"') !== -1) {
+            found.push(node);
+        }
+    }
+
+    found.forEach(function (n) {
+        var text = n.nodeValue.trim();
+        try {
+            JSON.parse(text);
+            var script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = text;
+            document.head.appendChild(script);
+        } catch (e) {
+            console.warn('Invalid JSON-LD removed from page:', e.message);
+        }
+        n.remove();
+    });
+});
+</script>
 </html>
