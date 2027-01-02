@@ -1152,24 +1152,35 @@ window.addEventListener('load', function () {
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    document.body.normalize();
+
+    function isSchema(text) {
+        text = text.trim();
+        return text.charAt(0) === '{' && /@context/.test(text) && /schema\.org/.test(text);
+    }
 
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var found = [];
+    var targets = [];
     var node;
 
     while ((node = walker.nextNode())) {
-        var tag = node.parentNode.nodeName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+        if (node.parentElement.closest('script, style, textarea')) continue;
+        if (node.nodeValue.indexOf('@context') === -1) continue;
 
-        var text = node.nodeValue.trim();
-        if (text.charAt(0) === '{' && text.indexOf('"@context"') !== -1) {
-            found.push(node);
+        // climb up if the JSON is wrapped in <p>, <div>, <span> etc.
+        var target = node;
+        while (target.parentElement &&
+               !target.parentElement.matches('body, main') &&
+               isSchema(target.parentElement.textContent)) {
+            target = target.parentElement;
+        }
+
+        if (isSchema(target.textContent) && targets.indexOf(target) === -1) {
+            targets.push(target);
         }
     }
 
-    found.forEach(function (n) {
-        var text = n.nodeValue.trim();
+    targets.forEach(function (el) {
+        var text = el.textContent.replace(/\u00a0/g, ' ').trim();
         try {
             JSON.parse(text);
             var script = document.createElement('script');
@@ -1177,9 +1188,9 @@ document.addEventListener('DOMContentLoaded', function () {
             script.textContent = text;
             document.head.appendChild(script);
         } catch (e) {
-            console.warn('Invalid JSON-LD removed from page:', e.message);
+            console.warn('Invalid JSON-LD:', e.message);
         }
-        n.remove();
+        el.remove();   // hide it from the page
     });
 });
 </script>
