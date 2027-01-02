@@ -1830,6 +1830,17 @@ document.addEventListener('DOMContentLoaded', function () {
             <h2>A Warm Welcome, Surrounded by Nature and History</h2>
             <p>Ambady Estate is just 750 metres off NH85, the Kochi&ndash;Dhanushkodi Highway. The final stretch can be a little bumpy, but once you arrive, you are welcomed by lush greenery, fresh mountain air and the peaceful beauty of Munnar.</p>
             <p>Our reception and office are always ready to welcome you, answer your questions and help you feel at home. Just beside this welcoming space is a traditional cardamom curing house, more than 100 years old, reflecting the rich plantation history and traditions of Ambady Estate.</p>
+
+            <div class="rcp-actions">
+                <a href="javascript:void(0)" class="btn btn-accent rcp-btn js-open-booking-modal">
+                    <span>Book Your Stay</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="{% url 'ambadyestate_app:contact_page' %}" class="btn btn-accent rcp-btn">
+                    <span>Contact Us</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
         <div class="rcp-media">
@@ -1877,6 +1888,21 @@ document.addEventListener('DOMContentLoaded', function () {
         line-height: 1.75;
         color: var(--text-color-2, #4b5548);
     }
+
+    /* buttons */
+    .rcp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+    .rcp-actions .rcp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 34px;
+    }
+
     .rcp-media {
         position: relative;
         aspect-ratio: 4 / 3;
@@ -1904,6 +1930,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .rcp-section .r-container { padding-left: 20px; padding-right: 20px; }
         .rcp-grid { grid-template-columns: 1fr; gap: 24px; }
         .rcp-copy h2 { font-size: 1.7rem; }
+        .rcp-actions { margin-top: 20px; }
     }
     /* your other sections drop the background on phones */
     @media (max-width: 767px) {
